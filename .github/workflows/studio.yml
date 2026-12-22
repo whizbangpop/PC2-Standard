@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - { os: windows-2022, name: windows }
-          - { os: macos-14, name: macos }
+          - { os: macos-latest, name: macos }
           - { os: ubuntu-24.04, name: linux }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -31,11 +31,17 @@ jobs:
           cache: true
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libgl1-mesa-dev libegl1 libpulse0 libxkbcommon-x11-0
+      - if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
       - if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
-      - run: cmake -S studio -B build -DCMAKE_BUILD_TYPE=Release ${{ runner.os == 'Windows' && '-G Ninja' || '' }}
+      - run: cmake -S studio -B build -DCMAKE_BUILD_TYPE=Release ${{ runner.os == 'Windows' && '-G Ninja' || '' }} ${{ runner.os == 'macOS' && '"-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0' || '' }}
       - run: cmake --build build --parallel --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
+        env:
+          PC2_REQUIRE_VIDEO: "1"   # fail rather than skip the video tests
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh

@@ -284,7 +284,10 @@ private slots:
         QProcess ffmpeg;
         ffmpeg.start("ffmpeg", QStringList{"-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=640x480:rate=25:duration=6",
                                            "-f", "lavfi", "-i", "sine=duration=6"} + codec + QStringList{file});
-        if (!ffmpeg.waitForFinished(30000) || ffmpeg.exitCode() != 0) QSKIP("ffmpeg cannot make a test video here");
+        if (!ffmpeg.waitForFinished(30000) || ffmpeg.exitCode() != 0) {
+            QVERIFY2(qEnvironmentVariableIsEmpty("PC2_REQUIRE_VIDEO"), ffmpeg.readAllStandardError().constData());
+            QSKIP("ffmpeg cannot make a test video here");
+        }
         w_->openVideo(file);
         QTRY_VERIFY_WITH_TIMEOUT(s().player.hasMedia() && s().player.frame().isValid(), 10000);
         QTRY_VERIFY2(qAbs(s().player.duration() - 6000) < 150, qPrintable(QString::number(s().player.duration())));
