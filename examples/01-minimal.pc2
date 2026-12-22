@@ -1,0 +1,13 @@
+PC2 1.0
+
+[metadata]
+language: en-GB
+
+character Rowan
+  colour: yellow
+
+[subtitles]
+
+scene
+00:00:01.000 --> 00:00:03.000 | Rowan | bottom | Is this thing on?
+00:00:03.500 --> 00:00:05.000 | Rowan | bottom | Good. Let's begin.

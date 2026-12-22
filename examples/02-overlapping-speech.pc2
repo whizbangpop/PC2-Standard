@@ -1,0 +1,43 @@
+PC2 1.0
+
+# Two people talk over each other. Each keeps their own side of the screen,
+# so the viewer can follow both.
+
+[metadata]
+title: The Harbour Light
+description: A lighthouse keeper's daughter returns home after twelve years.
+language: en-GB
+aspect: 16:9
+season: 1
+episode: 1
+author: PC2 examples
+x-production-code: HL-101
+
+character Mara
+  colour: yellow
+  actor: Example Actor One
+  description: The keeper's daughter
+
+character Tobias
+  colour: cyan
+  actor: Example Actor Two
+  description: Keeper of the lighthouse
+
+[subtitles]
+
+scene The pier, dawn
+00:00:04.000 --> 00:00:06.000 | @sfx   | top          | gulls crying
+00:00:05.000 --> 00:00:07.200 | Tobias | bottom       | You came back.
+00:00:07.600 --> 00:00:10.000 | Mara   | bottom       | Only for the week.\nThen I'm on the ferry again.
+
+# Both speak at once from 00:00:11.200 to 00:00:13.400.
+00:00:10.400 --> 00:00:13.400 | Tobias | bottom-left  | You could have written. Twelve years, Mara!
+00:00:11.200 --> 00:00:14.000 | Mara   | bottom-right | I did write! You never opened them!
+
+# Two subtitles in one region: the second stacks above the first.
+00:00:15.000 --> 00:00:18.000 | Tobias | bottom       | They're in the drawer.
+00:00:16.000 --> 00:00:18.000 | Mara   | bottom       | All of them?
+
+scene Inside the lighthouse
+00:00:24.000 --> 00:00:27.000 | @music | top          | slow piano
+00:00:25.000 --> 00:00:28.000 | Mara   | bottom       | It smells exactly the same.

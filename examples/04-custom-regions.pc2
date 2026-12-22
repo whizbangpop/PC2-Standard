@@ -1,0 +1,28 @@
+PC2 1.0
+
+# A custom region for translating a sign in the middle of the picture,
+# where there is no default region.
+
+[metadata]
+title: Night Market
+language: en-GB
+
+character Lin
+  colour: cyan
+  description: Stallholder
+
+region shop-sign
+  x: 30%
+  y: 40%
+  width: 40%
+  height: 12.5%
+  align: centre
+  anchor: middle
+  description: Hand-painted sign above the stall
+
+[subtitles]
+
+scene The stall
+00:00:02.000 --> 00:00:06.000 | Sign     | shop-sign | LIN'S NOODLES\nCASH ONLY
+00:00:03.000 --> 00:00:05.500 | Lin      | bottom    | You look like you've been walking all night.
+00:00:06.000 --> 00:00:08.000 | Customer | bottom    | Is it that obvious?

@@ -1,0 +1,33 @@
+PC2 1.0
+
+# Shows automatic colours. With only four colours, the third unnamed porter
+# has to take Captain Vance's white. Vance is then yellow for the rest of that
+# scene (warning W201) and goes back to white in the next one.
+
+[metadata]
+title: Platform Nine
+language: en-GB
+palette: white, yellow, cyan, green
+
+character Captain Vance
+  colour: white
+
+character Iris
+  colour: yellow
+
+[subtitles]
+
+scene Loading bay
+00:01:00.000 --> 00:01:02.000 | Porter 1      | left         | Mind your backs!
+00:01:02.200 --> 00:01:04.000 | Porter 2      | right        | Where's this one going?
+00:01:04.200 --> 00:01:06.000 | Porter 3      | bottom       | Carriage four.
+00:01:06.500 --> 00:01:09.000 | Captain Vance | bottom       | Nothing goes on that train until I say so.
+
+scene Captain's office
+00:01:15.000 --> 00:01:17.500 | Captain Vance | bottom       | Close the door, Iris.
+00:01:18.000 --> 00:01:20.000 | Iris          | bottom       | They're getting restless out there.
+
+# The author can also choose a temporary colour. It lasts for this scene only.
+scene Dream sequence
+colour Iris: green
+00:01:30.000 --> 00:01:33.000 | Iris          | top          | The train left years ago, Captain.
