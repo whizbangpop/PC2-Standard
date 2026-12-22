@@ -1,0 +1,59 @@
+# Builds, tests and packages PC2 Studio on Windows, macOS and Linux.
+name: PC2 Studio
+on:
+  push:
+    paths: ["studio/**", "tools/**", "examples/**", ".github/workflows/studio.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, name: windows }
+          - { os: macos-14, name: macos }
+          - { os: ubuntu-24.04, name: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }   # its Unicode data matches the compiler's
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          modules: qtmultimedia
+          cache: true
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libgl1-mesa-dev libegl1 libpulse0 libxkbcommon-x11-0
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - run: cmake -S studio -B build -DCMAKE_BUILD_TYPE=Release ${{ runner.os == 'Windows' && '-G Ninja' || '' }}
+      - run: cmake --build build --parallel --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          mkdir package
+          copy build/pc2studio.exe, build/pc2cc.exe package
+          windeployqt --release --compiler-runtime package/pc2studio.exe
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir package
+          macdeployqt build/pc2studio.app -codesign=-
+          ditto -c -k --keepParent build/pc2studio.app package/pc2studio.zip
+          cp build/pc2cc package/
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: mkdir package && cp build/pc2studio build/pc2cc package/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pc2studio-${{ matrix.name }}
+          path: package
