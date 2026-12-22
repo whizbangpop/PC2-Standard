@@ -35,13 +35,13 @@ Run the tests with `python3 -m unittest discover tests`.
 
 ## Licence
 
-Copyright 2026 whizbangpop.
+Copyright 2026 whxpop.
 
 | Part | Licence |
 | --- | --- |
 | Code: `tools/` and `tests/` | [Apache License 2.0](LICENSE). Keep the [NOTICE](NOTICE) file when you redistribute it |
 | Specification, examples and this README: `SPEC.md`, `examples/` and `README.md` | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0) (CC BY 4.0) |
 
-To credit the specification, you can use: "PC2 (Predictable Closed Captions) by whizbangpop, https://github.com/whizbangpop/PC2-Standard, CC BY 4.0". If you changed it, say so.
+To credit the specification, you can use: "PC2 (Predictable Closed Captions) by whxpop, https://github.com/whizbangpop/PC2-Standard, CC BY 4.0". If you changed it, say so.
 
 If you write your own software that supports PC2, please credit PC2 and link to this repository. This is a request, not a condition.

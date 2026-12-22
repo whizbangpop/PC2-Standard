@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 whizbangpop
+# SPDX-FileCopyrightText: 2026 whxpop
 # SPDX-License-Identifier: Apache-2.0
 import pathlib
 import random

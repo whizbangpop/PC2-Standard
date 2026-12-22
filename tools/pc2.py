@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 whizbangpop
+# SPDX-FileCopyrightText: 2026 whxpop
 # SPDX-License-Identifier: Apache-2.0
 """Reference compiler and decoder for PC2 1.0 (see SPEC.md). Standard library only.
 
