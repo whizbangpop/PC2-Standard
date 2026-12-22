@@ -40,6 +40,16 @@ endif()
 
 if(PC2_BUILD_APP)
   find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets Multimedia Test)
+  if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
+    # Older Qt 6 releases link Apple's AGL framework without using it. Newer macOS
+    # SDKs no longer have it.
+    find_library(PC2_AGL AGL)
+    if(NOT PC2_AGL)
+      get_target_property(libs WrapOpenGL::WrapOpenGL INTERFACE_LINK_LIBRARIES)
+      list(FILTER libs EXCLUDE REGEX "AGL")
+      set_target_properties(WrapOpenGL::WrapOpenGL PROPERTIES INTERFACE_LINK_LIBRARIES "${libs}")
+    endif()
+  endif()
   set(CMAKE_AUTOMOC ON)
   add_library(studio STATIC
     app/canvas.cpp app/canvas.h app/cuedialog.cpp app/cuedialog.h app/mainwindow.cpp app/mainwindow.h
