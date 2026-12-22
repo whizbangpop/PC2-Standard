@@ -11,6 +11,7 @@ PC2 is a subtitle format in which speaker colours and on-screen positions follow
 - [SPEC.md](SPEC.md): the specification
 - [examples](examples): source files, with their compiled versions in [examples/compiled](examples/compiled)
 - [tools/pc2.py](tools/pc2.py): reference compiler and decoder (Python 3, nothing to install)
+- [studio](studio): PC2 Studio, a desktop subtitle editor and compiler for Windows, macOS and Linux (C++)
 - [tests](tests): tests for the compiler and examples
 
 ## Examples
@@ -39,7 +40,7 @@ Copyright 2026 whxpop.
 
 | Part | Licence |
 | --- | --- |
-| Code: `tools/` and `tests/` | [Apache License 2.0](LICENSE). Keep the [NOTICE](NOTICE) file when you redistribute it |
+| Code: `tools/`, `tests/` and `studio/` | [Apache License 2.0](LICENSE). Keep the [NOTICE](NOTICE) file when you redistribute it |
 | Specification, examples and this README: `SPEC.md`, `examples/` and `README.md` | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0) (CC BY 4.0) |
 
 To credit the specification, you can use: "PC2 (Predictable Closed Captions) by whxpop, https://github.com/whizbangpop/PC2-Standard, CC BY 4.0". If you changed it, say so.
