@@ -2,6 +2,8 @@
 
 Version 1.0, draft 1 (22 December 2026)
 
+Copyright 2026 whizbangpop. Licensed under [CC BY 4.0](LICENSE-CC-BY-4.0).
+
 ## 1. Introduction
 
 ### 1.1 Purpose

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 whizbangpop
+# SPDX-License-Identifier: Apache-2.0
 """Reference compiler and decoder for PC2 1.0 (see SPEC.md). Standard library only.
 
   pc2.py check   FILE.pc2              report errors and warnings
